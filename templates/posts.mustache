@@ -54,6 +54,12 @@
 }}
 {{#hasposts}}
 <ul class="mlfm-items mlfm-layout-{{layout}}" data-region="items" style="--mlfm-lines: {{excerptlines}};">
+    {{#todayempty}}
+        <li class="mlfm-tl-item mlfm-tl-emptygroup" data-group="today">
+            <div class="mlfm-tl-group" data-region="groupheader">{{todaylabel}}</div>
+            <div class="mlfm-tl-empty">{{#str}}timelinenotoday, block_mylastforummessages{{/str}}</div>
+        </li>
+    {{/todayempty}}
     {{#posts}}
     <li class="mlfm-item{{#iscards}} mlfm-card{{/iscards}}{{#istimeline}} mlfm-tl-item{{#isreply}} mlfm-tl-reply{{/isreply}}{{/istimeline}}{{#unread}} mlfm-unread{{/unread}}" data-region="post" data-postid="{{id}}" data-group="{{groupkey}}">
         {{#islist}}{{> block_mylastforummessages/item_list }}{{/islist}}

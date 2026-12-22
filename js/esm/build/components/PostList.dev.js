@@ -11,16 +11,35 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  */
 import { Button } from "@moodlehq/design-system";
 import PostItem from "@moodle/lms/block_mylastforummessages/components/PostItem";
-function PostList({ list, display, strings, loadingMore, onLoadMore }) {
+function PostList({ list, display, strings, loadingMore, onLoadMore, searching = false }) {
   const style = { "--mlfm-lines": display.excerptlines };
+  const showTodayEmpty = display.layout === "timeline" && !searching && list.posts.length > 0 && list.posts[0].groupkey !== "today";
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
-    /* @__PURE__ */ jsxDEV("ul", { className: `mlfm-items mlfm-layout-${display.layout}`, "data-region": "items", style, children: list.posts.map((post) => /* @__PURE__ */ jsxDEV(PostItem, { post, display, strings }, post.id, false, {
+    /* @__PURE__ */ jsxDEV("ul", { className: `mlfm-items mlfm-layout-${display.layout}`, "data-region": "items", style, children: [
+      showTodayEmpty && /* @__PURE__ */ jsxDEV("li", { className: "mlfm-tl-item mlfm-tl-emptygroup", "data-group": "today", children: [
+        /* @__PURE__ */ jsxDEV("div", { className: "mlfm-tl-group", "data-region": "groupheader", children: strings["group:today"] }, void 0, false, {
+          fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
+          lineNumber: 53,
+          columnNumber: 25
+        }, this),
+        /* @__PURE__ */ jsxDEV("div", { className: "mlfm-tl-empty", children: strings.timelinenotoday }, void 0, false, {
+          fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
+          lineNumber: 54,
+          columnNumber: 25
+        }, this)
+      ] }, void 0, true, {
+        fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
+        lineNumber: 52,
+        columnNumber: 21
+      }, this),
+      list.posts.map((post) => /* @__PURE__ */ jsxDEV(PostItem, { post, display, strings }, post.id, false, {
+        fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
+        lineNumber: 57,
+        columnNumber: 43
+      }, this))
+    ] }, void 0, true, {
       fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
-      lineNumber: 46,
-      columnNumber: 43
-    }, this)) }, void 0, false, {
-      fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
-      lineNumber: 45,
+      lineNumber: 50,
       columnNumber: 13
     }, this),
     list.hasmore && /* @__PURE__ */ jsxDEV("div", { className: "mlfm-more", "data-region": "loadmore", children: /* @__PURE__ */ jsxDEV(
@@ -38,18 +57,18 @@ function PostList({ list, display, strings, loadingMore, onLoadMore }) {
       false,
       {
         fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
-        lineNumber: 50,
+        lineNumber: 61,
         columnNumber: 21
       },
       this
     ) }, void 0, false, {
       fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
-      lineNumber: 49,
+      lineNumber: 60,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/blocks/mylastforummessages/js/esm/src/components/PostList.tsx",
-    lineNumber: 44,
+    lineNumber: 49,
     columnNumber: 9
   }, this);
 }

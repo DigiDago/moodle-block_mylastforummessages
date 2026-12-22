@@ -211,6 +211,7 @@ function LastPosts(props) {
         display,
         strings,
         loadingMore,
+        searching: search.trim() !== "",
         onLoadMore: handleLoadMore
       },
       void 0,

@@ -80,9 +80,9 @@ class main implements renderable, templatable {
 
         $strings = [];
         foreach (
-            ['announcement', 'changelayout', 'clearsearch', 'filters', 'loaderror', 'loadmore', 'markallread',
+            ['announcement', 'changelayout', 'clearsearch', 'filters', 'group:today', 'loaderror', 'loadmore', 'markallread',
                 'markedasread', 'newposts', 'newpostsone', 'replies', 'searchplaceholder', 'timeline:posted',
-                'timeline:replied', 'unread', 'viewall'] as $key
+                'timeline:replied', 'timelinenotoday', 'unread', 'viewall'] as $key
         ) {
             $strings[$key] = get_string($key, $component);
         }

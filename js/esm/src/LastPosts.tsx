@@ -260,7 +260,7 @@ export default function LastPosts(props: LastPostsProps) {
         content = <EmptyState title={list.emptytitle} message={list.emptymessage} />;
     } else {
         content = (
-            <PostList list={list} display={display} strings={strings} loadingMore={loadingMore}
+            <PostList list={list} display={display} strings={strings} loadingMore={loadingMore} searching={search.trim() !== ''}
                 onLoadMore={handleLoadMore} />
         );
     }

@@ -7,9 +7,10 @@
     --mlfm-news-color: var(--bs-warning-text-emphasis, #8a5a00);
 }
 
-.block-mylastforummessages .mlfm-tabs {
+.block-mylastforummessages .mlfm-tabs.nav-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
+    overflow-y: hidden;
     margin-bottom: .5rem;
     font-size: .875rem;
 }
@@ -17,6 +18,36 @@
 .block-mylastforummessages .mlfm-tabs .nav-link {
     white-space: nowrap;
     padding: .4rem .6rem;
+}
+
+/* Mobile: Moodle turns the tabs into a segmented control. */
+@media (max-width: 767.98px) {
+    .block-mylastforummessages .mlfm-tabs.nav-tabs {
+        gap: .25rem;
+        padding: .25rem;
+        border-radius: .5rem;
+    }
+
+    .block-mylastforummessages .mlfm-tabs .nav-item {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .block-mylastforummessages .mlfm-tabs .nav-link {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: .375rem;
+        padding: .35rem .5rem;
+        background: transparent;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .block-mylastforummessages .mlfm-tabs .nav-link.active {
+        background: var(--bs-nav-tabs-link-active-bg);
+        color: var(--bs-nav-tabs-link-active-color);
+    }
 }
 
 .block-mylastforummessages .mlfm-count {
@@ -27,7 +58,7 @@
 /* Toolbar (React rendering): search and layout switcher. */
 .block-mylastforummessages .mlfm-toolbar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: .5rem;
     align-items: center;
     margin-bottom: .75rem;
@@ -35,7 +66,7 @@
 
 .block-mylastforummessages .mlfm-search {
     position: relative;
-    flex: 1 1 10rem;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
@@ -68,6 +99,10 @@
 .block-mylastforummessages .mlfm-layouts .btn {
     line-height: 1;
     padding: .35rem .5rem;
+}
+
+.block-mylastforummessages .mlfm-layouts {
+    flex: none;
 }
 
 /* Button announcing new posts. */
@@ -401,6 +436,13 @@
 
 .block-mylastforummessages .mlfm-tl-line2 a {
     color: inherit;
+}
+
+.block-mylastforummessages .mlfm-tl-empty {
+    padding: .1rem 0 .25rem;
+    font-size: .8rem;
+    font-style: italic;
+    color: var(--mlfm-muted);
 }
 
 /* Footer, empty state, loading. */
