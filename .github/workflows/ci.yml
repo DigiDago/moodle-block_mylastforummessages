@@ -19,6 +19,7 @@ on:
   # this file. Remove these two lines to disable it.
   schedule:
     - cron: "0 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
