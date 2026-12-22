@@ -55,9 +55,11 @@
 {{#hasposts}}
 <ul class="mlfm-items mlfm-layout-{{layout}}" data-region="items" style="--mlfm-lines: {{excerptlines}};">
     {{#posts}}
+    <li class="mlfm-item{{#iscards}} mlfm-card{{/iscards}}{{#istimeline}} mlfm-tl-item{{#isreply}} mlfm-tl-reply{{/isreply}}{{/istimeline}}{{#unread}} mlfm-unread{{/unread}}" data-region="post" data-postid="{{id}}" data-group="{{groupkey}}">
         {{#islist}}{{> block_mylastforummessages/item_list }}{{/islist}}
         {{#iscards}}{{> block_mylastforummessages/item_card }}{{/iscards}}
         {{#istimeline}}{{> block_mylastforummessages/item_timeline }}{{/istimeline}}
+    </li>
     {{/posts}}
 </ul>
 <div class="mlfm-more" data-region="loadmore"{{^hasmore}} hidden{{/hasmore}}>

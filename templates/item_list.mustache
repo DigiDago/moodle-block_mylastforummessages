@@ -17,7 +17,8 @@
 {{!
     @template block_mylastforummessages/item_list
 
-    A post in the compact list layout.
+    Content of a post in the compact list layout.
+    The wrapping <li> element is rendered by block_mylastforummessages/posts.
 
     Example context (json):
     {
@@ -29,21 +30,19 @@
         "showforum": true, "showreplycount": true, "showexcerpt": true
     }
 }}
-<li class="mlfm-item{{#unread}} mlfm-unread{{/unread}}" data-region="post" data-postid="{{id}}" data-group="{{groupkey}}">
-    {{#showavatar}}
-    <img src="{{authorpictureurl}}" class="userpicture mlfm-avatar" alt="" width="40" height="40">
-    {{/showavatar}}
-    <div class="mlfm-content">
-        {{> block_mylastforummessages/item_meta }}
-        {{> block_mylastforummessages/item_subject }}
-        {{#showexcerpt}}{{#excerpt}}<p class="mlfm-excerpt">{{excerpt}}</p>{{/excerpt}}{{/showexcerpt}}
-        <div class="mlfm-meta-bottom">
-            <a href="{{authorurl}}">{{authorname}}</a>
-            <span aria-hidden="true">·</span>
-            <time datetime="{{timeiso}}" title="{{timefull}}">{{timerelative}}</time>
-            {{#showreplycount}}{{#replycount}}
-            <span class="mlfm-replies">{{#pix}}t/messages, core, {{#str}}replies, block_mylastforummessages{{/str}}{{/pix}}{{replycount}}</span>
-            {{/replycount}}{{/showreplycount}}
-        </div>
+{{#showavatar}}
+<img src="{{authorpictureurl}}" class="userpicture mlfm-avatar" alt="" width="40" height="40">
+{{/showavatar}}
+<div class="mlfm-content">
+    {{> block_mylastforummessages/item_meta }}
+    {{> block_mylastforummessages/item_subject }}
+    {{#showexcerpt}}{{#excerpt}}<p class="mlfm-excerpt">{{excerpt}}</p>{{/excerpt}}{{/showexcerpt}}
+    <div class="mlfm-meta-bottom">
+        <a href="{{authorurl}}">{{authorname}}</a>
+        <span aria-hidden="true">·</span>
+        <time datetime="{{timeiso}}" title="{{timefull}}">{{timerelative}}</time>
+        {{#showreplycount}}{{#replycount}}
+        <span class="mlfm-replies">{{#pix}}t/messages, core, {{#str}}replies, block_mylastforummessages{{/str}}{{/pix}}{{replycount}}</span>
+        {{/replycount}}{{/showreplycount}}
     </div>
-</li>
+</div>
