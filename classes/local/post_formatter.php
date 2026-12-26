@@ -87,6 +87,13 @@ class post_formatter {
             $posts[] = $post;
         }
 
+        // Timeline: keep the "Today" group, with an empty message, when nothing was posted today.
+        $todayempty = $page === 0
+            && $options->layout === options::LAYOUT_TIMELINE
+            && trim($options->search) === ''
+            && !empty($posts)
+            && $posts[0]['groupkey'] !== 'today';
+
         return [
             'layout' => $options->layout,
             'islist' => $options->layout === options::LAYOUT_LIST,
@@ -103,6 +110,8 @@ class post_formatter {
             'hasposts' => !empty($posts),
             'hasmore' => $hasmore,
             'page' => $page,
+            'todayempty' => $todayempty,
+            'todaylabel' => get_string('group:today', 'block_mylastforummessages'),
             'emptytitle' => $options->search !== ''
                 ? get_string('empty:search:title', 'block_mylastforummessages')
                 : get_string('empty:' . $options->filter . ':title', 'block_mylastforummessages'),

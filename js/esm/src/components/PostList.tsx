@@ -33,16 +33,27 @@ interface PostListProps {
     strings: Strings;
     loadingMore: boolean;
     onLoadMore: () => void;
+    searching?: boolean;
 }
 
 /**
  * Renders the posts with the active layout.
  */
-export default function PostList({list, display, strings, loadingMore, onLoadMore}: PostListProps) {
+export default function PostList({list, display, strings, loadingMore, onLoadMore, searching = false}: PostListProps) {
     const style = {'--mlfm-lines': display.excerptlines} as CSSProperties;
+    const showTodayEmpty = display.layout === 'timeline'
+        && !searching
+        && list.posts.length > 0
+        && list.posts[0].groupkey !== 'today';
     return (
         <>
             <ul className={`mlfm-items mlfm-layout-${display.layout}`} data-region="items" style={style}>
+                {showTodayEmpty && (
+                    <li className="mlfm-tl-item mlfm-tl-emptygroup" data-group="today">
+                        <div className="mlfm-tl-group" data-region="groupheader">{strings['group:today']}</div>
+                        <div className="mlfm-tl-empty">{strings.timelinenotoday}</div>
+                    </li>
+                )}
                 {list.posts.map((post) => <PostItem key={post.id} post={post} display={display} strings={strings} />)}
             </ul>
             {list.hasmore && (

@@ -115,6 +115,8 @@ class get_posts extends external_api {
             'hasposts' => new external_value(PARAM_BOOL, 'Whether there are posts'),
             'hasmore' => new external_value(PARAM_BOOL, 'Whether more posts can be loaded'),
             'page' => new external_value(PARAM_INT, 'Page number'),
+            'todayempty' => new external_value(PARAM_BOOL, 'Whether no post was created today'),
+            'todaylabel' => new external_value(PARAM_TEXT, 'Label of the today group'),
             'emptytitle' => new external_value(PARAM_TEXT, 'Empty state title'),
             'emptymessage' => new external_value(PARAM_TEXT, 'Empty state message'),
             'unreadcount' => new external_value(PARAM_INT, 'Number of unread posts'),

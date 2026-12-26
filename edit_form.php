@@ -76,12 +76,24 @@ class block_mylastforummessages_edit_form extends block_edit_form {
         $mform->setDefault('config_excerptlines', $defaults->excerptlines);
 
         $checkboxes = [];
-        foreach (['showavatar', 'showcourse', 'showforum', 'showreplycount', 'showtabs'] as $flag) {
+        foreach (['showavatar', 'showcourse', 'showforum', 'showreplycount'] as $flag) {
             $checkboxes[] = $mform->createElement('advcheckbox', 'config_' . $flag, '', get_string('config:' . $flag, $component));
             $mform->setDefault('config_' . $flag, $defaults->$flag ? 1 : 0);
         }
-        $mform->addGroup($checkboxes, 'displayflags', get_string('config:elements', $component), '<br>', false);
-
+        $mform->addGroup(
+            $checkboxes,
+            'displayflags',
+            get_string('config:elements', $component),
+            '<div class="w-100 mb-2"></div>',
+            false
+        );
+        $mform->addElement(
+            'advcheckbox',
+            'config_showtabs',
+            get_string('config:tabs', $component),
+            get_string('config:showtabs', $component)
+        );
+        $mform->setDefault('config_showtabs', $defaults->showtabs ? 1 : 0);
         // Source.
         $mform->addElement('header', 'sourceheader', get_string('config:source', $component));
 

@@ -284,6 +284,15 @@ class post_query {
             return can_access_course($course, $this->user) ? [$course->id => $course] : [];
         }
         $courses = enrol_get_all_users_courses($this->user->id, true);
+        // Hidden courses are only listed for users allowed to see them (teachers, managers).
+        foreach ($courses as $courseid => $course) {
+            if (
+                !$course->visible &&
+                !has_capability('moodle/course:viewhiddencourses', \core\context\course::instance($courseid), $this->user)
+            ) {
+                unset($courses[$courseid]);
+            }
+        }
         // Site announcements are visible to every user without enrolment.
         $courses[SITEID] = get_site();
         return $courses;

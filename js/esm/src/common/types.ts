@@ -70,6 +70,8 @@ export interface PostPage {
     hasposts: boolean;
     hasmore: boolean;
     page: number;
+    todayempty?: boolean;
+    todaylabel?: string;
     emptytitle: string;
     emptymessage: string;
     unreadcount?: number;
@@ -92,6 +94,7 @@ export interface Strings {
     changelayout: string;
     clearsearch: string;
     filters: string;
+    'group:today': string;
     loaderror: string;
     loading: string;
     loadmore: string;
@@ -105,6 +108,7 @@ export interface Strings {
     searchplaceholder: string;
     'timeline:posted': string;
     'timeline:replied': string;
+    timelinenotoday: string;
     unread: string;
     viewall: string;
 }
